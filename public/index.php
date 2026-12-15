@@ -1,6 +1,8 @@
 <?php
 require __DIR__ . '/../vendor/autoload.php';
 require __DIR__ . '/../app/models/categorie.php';
+require __DIR__ . '/../app/models/produit.php';
+require __DIR__ . '/../app/models/upload.php';
 
 Flight::set('flight.views.path', __DIR__ . '/../app/views');
 
@@ -17,6 +19,12 @@ function page(string $vue, array $donnees = [], string $titre = 'Hexashop'): voi
     Flight::render($vue, $donnees, 'contenu');
     Flight::render('layout', ['titre' => $titre]);
 }
+
+Flight::map('notFound', function () {
+    http_response_code(404);
+    Flight::response()->status(404);
+    page('404', [], 'Page introuvable');
+});
 
 require __DIR__ . '/../app/routes/front.php';
 

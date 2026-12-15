@@ -11,7 +11,7 @@
 |---|---|---|
 | [x] | Étape 0 : mise en place FlightPHP, layout, header, footer, accueil | Fenohasina |
 | [x] | Étape 1 : menu des catégories depuis la base | Fenohasina |
-| [ ] | Étape 2 : tables produit et photo_produit, liste par catégorie | Fenohasina |
+| [x] | Étape 2 : tables produit et photo_produit, liste par catégorie | Fenohasina |
 | [ ] | Étape 3 : fiche produit | Fenohasina |
 | [ ] | Étape 4 : backoffice, liste et ajout | Brian |
 | [ ] | Étape 5 : backoffice, modification | Brian |
