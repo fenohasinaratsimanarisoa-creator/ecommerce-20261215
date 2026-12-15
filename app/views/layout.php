@@ -57,6 +57,7 @@ https://templatemo.com/tm-571-hexashop
     <script src="/assets/js/isotope.js"></script> 
     
     <!-- Global Init -->
+    <script src="/assets/js/quantity.js"></script>
     <script src="/assets/js/custom.js"></script>
 
     <script>
