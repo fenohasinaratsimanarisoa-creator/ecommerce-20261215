@@ -20,6 +20,12 @@ function page(string $vue, array $donnees = [], string $titre = 'Hexashop'): voi
     Flight::render('layout', ['titre' => $titre]);
 }
 
+function page_admin(string $vue, array $donnees = [], string $titre = 'Admin'): void
+{
+    Flight::render($vue, $donnees, 'contenu');
+    Flight::render('admin/layout', ['titre' => $titre]);
+}
+
 Flight::map('notFound', function () {
     http_response_code(404);
     Flight::response()->status(404);
@@ -27,5 +33,6 @@ Flight::map('notFound', function () {
 });
 
 require __DIR__ . '/../app/routes/front.php';
+require __DIR__ . '/../app/routes/admin.php';
 
 Flight::start();

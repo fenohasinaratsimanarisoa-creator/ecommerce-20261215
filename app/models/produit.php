@@ -19,3 +19,21 @@ function photos_du_produit(int $idProduit): array
     $stmt->execute([$idProduit]);
     return $stmt->fetchAll();
 }
+
+function tous_les_produits(): array
+{
+    return Flight::db()->query(
+        'SELECT p.*, c.nom AS categorie_nom
+         FROM produit p LEFT JOIN categorie c ON c.id = p.categorie_id
+         ORDER BY p.id'
+    )->fetchAll();
+}
+
+function ajouter_produit(array $d): int
+{
+    $stmt = Flight::db()->prepare(
+        'INSERT INTO produit (nom, prix, description, note, photo, categorie_id) VALUES (?, ?, ?, ?, ?, ?)'
+    );
+    $stmt->execute([$d['nom'], (float)$d['prix'], $d['description'], $d['note'], $d['photo'], $d['categorie_id']]);
+    return (int)Flight::db()->lastInsertId();
+}

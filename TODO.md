@@ -13,7 +13,7 @@
 | [x] | Étape 1 : menu des catégories depuis la base | Fenohasina |
 | [x] | Étape 2 : tables produit et photo_produit, liste par catégorie | Fenohasina |
 | [x] | Étape 3 : fiche produit | Fenohasina |
-| [ ] | Étape 4 : backoffice, liste et ajout | Brian |
+| [x] | Étape 4 : backoffice, liste et ajout | Brian |
 | [ ] | Étape 5 : backoffice, modification | Brian |
 | [ ] | Étape 6 : backoffice, suppression et photos multiples | Brian |
 | [ ] | Étape 7a : CRUD des catégories | Fenohasina |
