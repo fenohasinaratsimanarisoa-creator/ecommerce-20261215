@@ -15,19 +15,40 @@ function url_photo(?string $fichier): string
     return '/assets/images/' . basename($fichier);
 }
 
-function enregistrer_upload_simple(string $champ = 'photo'): ?string
+function fichiers_envoyes(string $champ = 'photos'): array
 {
-    if (!isset($_FILES[$champ]) || $_FILES[$champ]['error'] !== UPLOAD_ERR_OK) {
-        return null;
+    $liste = [];
+    if (!isset($_FILES[$champ]) || !is_array($_FILES[$champ]['name'])) {
+        return $liste;
     }
-    $ext = strtolower(pathinfo($_FILES[$champ]['name'], PATHINFO_EXTENSION));
-    if (!in_array($ext, ['jpg', 'jpeg', 'png', 'gif', 'webp'], true)) {
-        return null;
+    $f = $_FILES[$champ];
+    foreach ($f['name'] as $i => $nom) {
+        if ($f['error'][$i] !== UPLOAD_ERR_OK) {
+            continue;
+        }
+        $ext = strtolower(pathinfo($nom, PATHINFO_EXTENSION));
+        if (!in_array($ext, ['jpg', 'jpeg', 'png', 'gif', 'webp'], true)) {
+            continue;
+        }
+        if (@getimagesize($f['tmp_name'][$i]) === false) {
+            continue;
+        }
+        $liste[] = ['tmp_name' => $f['tmp_name'][$i], 'ext' => $ext];
     }
-    if (@getimagesize($_FILES[$champ]['tmp_name']) === false) {
-        return null;
-    }
-    $nom = 'p_' . bin2hex(random_bytes(8)) . '.' . $ext;
-    move_uploaded_file($_FILES[$champ]['tmp_name'], dossier_uploads() . $nom);
+    return $liste;
+}
+
+function enregistrer_upload(array $fichier): string
+{
+    $nom = 'p_' . bin2hex(random_bytes(8)) . '.' . $fichier['ext'];
+    move_uploaded_file($fichier['tmp_name'], dossier_uploads() . $nom);
     return $nom;
+}
+
+function supprimer_fichier_upload(string $fichier): void
+{
+    $chemin = dossier_uploads() . basename($fichier);
+    if (is_file($chemin)) {
+        unlink($chemin);
+    }
 }

@@ -17,6 +17,9 @@
             <td>
                 <a class="btn btn-sm btn-outline-secondary" href="/produit/<?= (int)$p['id'] ?>">Voir</a>
                 <a class="btn btn-sm btn-warning" href="/admin/produits/<?= (int)$p['id'] ?>/modifier">Modifier</a>
+                <form method="post" action="/admin/produits/<?= (int)$p['id'] ?>/supprimer" style="display:inline" onsubmit="return confirm('Supprimer ce produit ?')">
+                    <button class="btn btn-sm btn-danger" type="submit">Supprimer</button>
+                </form>
             </td>
         </tr>
         <?php endforeach; ?>

@@ -15,7 +15,7 @@
 | [x] | Étape 3 : fiche produit | Fenohasina |
 | [x] | Étape 4 : backoffice, liste et ajout | Brian |
 | [x] | Étape 5 : backoffice, modification | Brian |
-| [ ] | Étape 6 : backoffice, suppression et photos multiples | Brian |
+| [x] | Étape 6 : backoffice, suppression et photos multiples | Brian |
 | [ ] | Étape 7a : CRUD des catégories | Fenohasina |
 | [ ] | Étape 7b : validations des produits | Brian |
 

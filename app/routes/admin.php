@@ -10,11 +10,14 @@ function donnees_formulaire_produit(): array
     ];
 }
 
-function formulaire_produit(?array $produit, string $titre): void
+function formulaire_produit(?array $produit, array $erreurs, array $ancien, string $titre): void
 {
     page_admin('admin/produits/form', [
         'produit' => $produit,
         'categories' => liste_categories(),
+        'photos' => $produit ? photos_du_produit((int)$produit['id']) : [],
+        'erreurs' => $erreurs,
+        'ancien' => $ancien,
     ], $titre);
 }
 
@@ -27,13 +30,15 @@ Flight::route('GET /admin/produits', function () {
 });
 
 Flight::route('GET /admin/produits/ajout', function () {
-    formulaire_produit(null, 'Ajouter un produit');
+    formulaire_produit(null, [], [], 'Ajouter un produit');
 });
 
 Flight::route('POST /admin/produits/ajout', function () {
     $donnees = donnees_formulaire_produit();
-    $donnees['photo'] = enregistrer_upload_simple();
-    ajouter_produit($donnees);
+    $noms = array_map('enregistrer_upload', fichiers_envoyes());
+    $donnees['photo'] = $noms[0] ?? null;
+    $id = ajouter_produit($donnees);
+    enregistrer_photos($id, $noms);
     Flight::redirect('/admin/produits');
 });
 
@@ -43,7 +48,7 @@ Flight::route('GET /admin/produits/@id:[0-9]+/modifier', function ($id) {
         Flight::notFound();
         return;
     }
-    formulaire_produit($produit, 'Modifier un produit');
+    formulaire_produit($produit, [], [], 'Modifier un produit');
 });
 
 Flight::route('POST /admin/produits/@id:[0-9]+/modifier', function ($id) {
@@ -54,7 +59,18 @@ Flight::route('POST /admin/produits/@id:[0-9]+/modifier', function ($id) {
         return;
     }
     $donnees = donnees_formulaire_produit();
-    $donnees['photo'] = enregistrer_upload_simple() ?? $produit['photo'];
+    supprimer_photos($id, array_map('intval', (array)($_POST['supprimer_photos'] ?? [])));
+    enregistrer_photos($id, array_map('enregistrer_upload', fichiers_envoyes()));
+    $donnees['photo'] = photo_principale($id);
     modifier_produit($id, $donnees);
+    Flight::redirect('/admin/produits');
+});
+
+Flight::route('POST /admin/produits/@id:[0-9]+/supprimer', function ($id) {
+    if (!fiche_produit((int)$id)) {
+        Flight::notFound();
+        return;
+    }
+    supprimer_produit((int)$id);
     Flight::redirect('/admin/produits');
 });

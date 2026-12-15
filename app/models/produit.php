@@ -45,3 +45,43 @@ function modifier_produit(int $id, array $d): void
     );
     $stmt->execute([$d['nom'], (float)$d['prix'], $d['description'], $d['note'], $d['categorie_id'], $d['photo'], $id]);
 }
+
+function enregistrer_photos(int $idProduit, array $noms): void
+{
+    $stmt = Flight::db()->prepare('INSERT INTO photo_produit (produit_id, fichier) VALUES (?, ?)');
+    foreach ($noms as $nom) {
+        $stmt->execute([$idProduit, $nom]);
+    }
+}
+
+function supprimer_photos(int $idProduit, array $ids): void
+{
+    $select = Flight::db()->prepare('SELECT fichier FROM photo_produit WHERE id = ? AND produit_id = ?');
+    $delete = Flight::db()->prepare('DELETE FROM photo_produit WHERE id = ? AND produit_id = ?');
+    foreach ($ids as $id) {
+        $select->execute([$id, $idProduit]);
+        $fichier = $select->fetchColumn();
+        if ($fichier !== false) {
+            supprimer_fichier_upload($fichier);
+            $delete->execute([$id, $idProduit]);
+        }
+    }
+}
+
+function photo_principale(int $idProduit): ?string
+{
+    $stmt = Flight::db()->prepare('SELECT fichier FROM photo_produit WHERE produit_id = ? ORDER BY id LIMIT 1');
+    $stmt->execute([$idProduit]);
+    $fichier = $stmt->fetchColumn();
+    return $fichier === false ? null : $fichier;
+}
+
+function supprimer_produit(int $id): void
+{
+    $pdo = Flight::db();
+    foreach (photos_du_produit($id) as $photo) {
+        supprimer_fichier_upload($photo['fichier']);
+    }
+    $pdo->prepare('DELETE FROM photo_produit WHERE produit_id = ?')->execute([$id]);
+    $pdo->prepare('DELETE FROM produit WHERE id = ?')->execute([$id]);
+}
