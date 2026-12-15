@@ -16,7 +16,7 @@
 | [x] | Étape 4 : backoffice, liste et ajout | Brian |
 | [x] | Étape 5 : backoffice, modification | Brian |
 | [x] | Étape 6 : backoffice, suppression et photos multiples | Brian |
-| [ ] | Étape 7a : CRUD des catégories | Fenohasina |
+| [x] | Étape 7a : CRUD des catégories | Fenohasina |
 | [ ] | Étape 7b : validations des produits | Brian |
 
 Sessions : `php -S localhost:8000 -t public`, puis http://localhost:8000/

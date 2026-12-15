@@ -34,5 +34,6 @@ Flight::map('notFound', function () {
 
 require __DIR__ . '/../app/routes/front.php';
 require __DIR__ . '/../app/routes/admin.php';
+require __DIR__ . '/../app/routes/admin_categories.php';
 
 Flight::start();
