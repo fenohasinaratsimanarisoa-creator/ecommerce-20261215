@@ -37,3 +37,11 @@ function ajouter_produit(array $d): int
     $stmt->execute([$d['nom'], (float)$d['prix'], $d['description'], $d['note'], $d['photo'], $d['categorie_id']]);
     return (int)Flight::db()->lastInsertId();
 }
+
+function modifier_produit(int $id, array $d): void
+{
+    $stmt = Flight::db()->prepare(
+        'UPDATE produit SET nom = ?, prix = ?, description = ?, note = ?, categorie_id = ?, photo = ? WHERE id = ?'
+    );
+    $stmt->execute([$d['nom'], (float)$d['prix'], $d['description'], $d['note'], $d['categorie_id'], $d['photo'], $id]);
+}

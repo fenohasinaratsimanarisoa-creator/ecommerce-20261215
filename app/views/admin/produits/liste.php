@@ -16,6 +16,7 @@
             <td><?= htmlspecialchars((string)$p['categorie_nom']) ?></td>
             <td>
                 <a class="btn btn-sm btn-outline-secondary" href="/produit/<?= (int)$p['id'] ?>">Voir</a>
+                <a class="btn btn-sm btn-warning" href="/admin/produits/<?= (int)$p['id'] ?>/modifier">Modifier</a>
             </td>
         </tr>
         <?php endforeach; ?>
