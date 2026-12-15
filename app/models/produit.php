@@ -85,3 +85,24 @@ function supprimer_produit(int $id): void
     $pdo->prepare('DELETE FROM photo_produit WHERE produit_id = ?')->execute([$id]);
     $pdo->prepare('DELETE FROM produit WHERE id = ?')->execute([$id]);
 }
+
+function valider_produit(array $d, int $nbPhotos): array
+{
+    $erreurs = [];
+    if ($d['nom'] === '') {
+        $erreurs['nom'] = 'Le nom est obligatoire.';
+    }
+    if (!is_numeric($d['prix']) || (float)$d['prix'] <= 0) {
+        $erreurs['prix'] = 'Le prix doit être un nombre supérieur à 0.';
+    }
+    if ($d['note'] < 1 || $d['note'] > 5) {
+        $erreurs['note'] = 'La note doit être comprise entre 1 et 5.';
+    }
+    if (trouver_categorie($d['categorie_id']) === null) {
+        $erreurs['categorie_id'] = 'Choisissez une catégorie valide.';
+    }
+    if ($nbPhotos < 2) {
+        $erreurs['photos'] = 'Il faut au moins 2 photos (jpg, png, gif ou webp).';
+    }
+    return $erreurs;
+}

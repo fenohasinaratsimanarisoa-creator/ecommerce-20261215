@@ -35,8 +35,14 @@ Flight::route('GET /admin/produits/ajout', function () {
 
 Flight::route('POST /admin/produits/ajout', function () {
     $donnees = donnees_formulaire_produit();
-    $noms = array_map('enregistrer_upload', fichiers_envoyes());
-    $donnees['photo'] = $noms[0] ?? null;
+    $fichiers = fichiers_envoyes();
+    $erreurs = valider_produit($donnees, count($fichiers));
+    if ($erreurs) {
+        formulaire_produit(null, $erreurs, $donnees, 'Ajouter un produit');
+        return;
+    }
+    $noms = array_map('enregistrer_upload', $fichiers);
+    $donnees['photo'] = $noms[0];
     $id = ajouter_produit($donnees);
     enregistrer_photos($id, $noms);
     Flight::redirect('/admin/produits');
@@ -59,8 +65,21 @@ Flight::route('POST /admin/produits/@id:[0-9]+/modifier', function ($id) {
         return;
     }
     $donnees = donnees_formulaire_produit();
-    supprimer_photos($id, array_map('intval', (array)($_POST['supprimer_photos'] ?? [])));
-    enregistrer_photos($id, array_map('enregistrer_upload', fichiers_envoyes()));
+    $fichiers = fichiers_envoyes();
+    $aSupprimer = array_map('intval', (array)($_POST['supprimer_photos'] ?? []));
+    $restantes = 0;
+    foreach (photos_du_produit($id) as $photo) {
+        if (!in_array((int)$photo['id'], $aSupprimer, true)) {
+            $restantes++;
+        }
+    }
+    $erreurs = valider_produit($donnees, $restantes + count($fichiers));
+    if ($erreurs) {
+        formulaire_produit($produit, $erreurs, $donnees, 'Modifier un produit');
+        return;
+    }
+    supprimer_photos($id, $aSupprimer);
+    enregistrer_photos($id, array_map('enregistrer_upload', $fichiers));
     $donnees['photo'] = photo_principale($id);
     modifier_produit($id, $donnees);
     Flight::redirect('/admin/produits');
